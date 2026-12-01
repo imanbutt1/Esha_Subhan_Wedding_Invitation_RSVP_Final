@@ -1,0 +1,752 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --burgundy: #f7efdf;
+  --burgundy-mid: #eee2cc;
+  --burgundy-light: #e4d3b5;
+  --cream: #4b3926;
+  --cream-light: #4b3926;
+  --gold: #c7a15c;
+  --gold-pale: #80602b;
+  --ink: #4b2b1e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f7efdf;
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* FIREWORKS */
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  mix-blend-mode: screen;
+}
+
+/* MP4 MUSIC */
+
+#weddingMusic {
+  display: none;
+}
+
+.music-button {
+  position: fixed;
+  right: 16px;
+  top: 16px;
+  z-index: 50;
+  background: #180208ed;
+  border: 1px solid var(--gold);
+  color: var(--gold-pale);
+  padding: 10px 13px;
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+}
+
+.music-button span:first-child {
+  font-size: 17px;
+  margin-right: 8px;
+}
+
+/* OPENING PAGE */
+
+.opening {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 38px 22px;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #3c0b18 0%,
+      #21040b 68%,
+      #120106 100%
+    );
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.opening.opening-out {
+  opacity: 0;
+  transform: scale(1.015);
+  pointer-events: none;
+}
+
+.opening-card {
+  width: min(780px, 100%);
+  min-height: 690px;
+  padding: 75px 30px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  border: 1px solid var(--gold);
+  outline: 1px solid #c7a15c55;
+  outline-offset: 8px;
+}
+
+/* WARM CREAM INVITATION BACKGROUND
+   All slides use the cream-and-gold stationery look.
+   Mehndi and Nikkah keep their own individual designs. */
+.burgundy-floral,
+.cream-floral,
+.hero,
+.countdown-section,
+.awaiting,
+.rsvp,
+.closing {
+  background-color: #f7efdf;
+  background-image: url("images/cream-card-background.jpg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center center;
+}
+
+.opening-card.burgundy-floral,
+.closing {
+  background-position: center center;
+}
+
+/* TYPOGRAPHY */
+
+.eyebrow {
+  font: 500 9px/1.9 'Cinzel', serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+}
+
+.bismillah {
+  font-size: 27px;
+  color: var(--gold-pale);
+  text-shadow: 0 0 15px #d4b46a55;
+  margin: 0 0 24px;
+}
+
+.ornament {
+  font-size: 28px;
+  color: var(--gold);
+  margin: 23px 0;
+}
+
+.script-names,
+.hero-names {
+  font: 400 clamp(52px, 8vw, 94px)/1.12 'Great Vibes', cursive;
+  color: var(--gold-pale);
+  text-shadow:
+    0 2px 0 #795327,
+    0 0 22px #c7a15c55;
+  margin: 10px 0 26px;
+}
+
+.script-names span {
+  font: 400 .55em 'Bodoni Moda', serif;
+}
+
+.invitation-line {
+  font: 500 10px/2 'Cinzel', serif;
+  letter-spacing: 2.2px;
+  color: #f5e8ce;
+}
+
+.gold-divider {
+  height: 1px;
+  width: 190px;
+  margin: 27px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+  position: relative;
+}
+
+.gold-divider:after {
+  content: "✥";
+  position: absolute;
+  left: calc(50% - 8px);
+  top: -11px;
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.opening-date,
+.hero-date {
+  font: 500 12px 'Cinzel', serif;
+  letter-spacing: 3px;
+  color: var(--gold-pale);
+  margin: 8px 0 30px;
+}
+
+.open-button,
+.gold-button {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #947039,
+    #f0dca9,
+    #b58b45
+  );
+  border: 1px solid #f4e4bd;
+  color: #26050d;
+  padding: 15px 25px;
+  font: 600 10px 'Cinzel', serif;
+  letter-spacing: 2px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.open-button span {
+  font-size: 16px;
+  margin-left: 12px;
+}
+
+.small-note {
+  font: italic 14px 'Bodoni Moda', serif;
+  color: #f0dfc2;
+  margin-top: 28px;
+}
+
+/* WEBSITE REVEAL */
+
+.website {
+  animation: fadeIn .8s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  padding: 100px 24px 75px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  border-bottom: 3px double var(--gold);
+}
+
+.hero-names {
+  font-size: clamp(58px, 9vw, 104px);
+  max-width: 1100px;
+}
+
+.hero-names em {
+  font: 400 .52em 'Bodoni Moda', serif;
+}
+
+.hero-date {
+  margin-top: 28px;
+}
+
+/* COUNTDOWN AND CREAM FLORAL SECTIONS */
+
+.countdown-section,
+.awaiting,
+.closing {
+  color: var(--ink);
+  text-align: center;
+
+  color: var(--cream);
+  border-top: 1px solid #d6b879;
+  border-bottom: 1px solid #d6b879;
+}
+
+.countdown-section {
+  padding: 60px 18px;
+}
+
+.dark-eyebrow {
+  color: var(--gold-pale);
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  width: min(560px, 100%);
+  margin: 22px auto 0;
+
+  display: flex;
+  justify-content: center;
+
+  padding: 14px 8px;
+  background: rgba(255, 250, 239, .72);
+  border: 1px solid var(--gold);
+}
+
+.countdown div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-right: 1px solid #d8c7a8;
+}
+
+.countdown div:last-child {
+  border: 0;
+}
+
+.countdown strong {
+  font: 500 clamp(28px, 5vw, 45px) 'Bodoni Moda', serif;
+  color: var(--gold-pale);
+}
+
+.countdown span {
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 1px;
+  color: var(--gold-pale);
+}
+
+/* EVENT SECTIONS */
+
+.event {
+  padding: 78px 22px 58px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  color: #fff2dc;
+  border-top: 1px solid #d7bf8a;
+  border-bottom: 1px solid #d7bf8a;
+}
+
+/* MEHNDI */
+
+.mehndi {
+  background-color: #783b1e;
+}
+
+/* NIKKAH */
+
+.nikkah {
+  background-color: #43523d;
+}
+
+.event-content {
+  max-width: 760px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.event h2,
+.awaiting h2,
+.rsvp h2,
+.closing h2 {
+  font: 400 clamp(54px, 8vw, 82px) 'Great Vibes', cursive;
+  color: #f2dfb7;
+  margin: 10px 0;
+}
+
+.event-script {
+  font: italic 18px 'Bodoni Moda', serif;
+  color: #f8e8ca;
+  margin: 0;
+}
+
+.event-divider {
+  width: 120px;
+  height: 1px;
+  background: #e5cc94;
+  margin: 23px auto;
+}
+
+.day,
+.date {
+  font: 12px 'Cinzel', serif;
+  letter-spacing: 2px;
+  margin: 8px;
+}
+
+.time {
+  font: 24px 'Bodoni Moda', serif;
+  color: #fff0d1;
+  margin: 25px 0 10px;
+}
+
+.event h3 {
+  font: 500 24px 'Bodoni Moda', serif;
+  margin: 0;
+}
+
+.venue {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.location-link {
+  display: inline-block;
+  margin: 17px 0 30px;
+  padding: 10px 18px;
+  border: 1px solid #e6d09e;
+  text-decoration: none;
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 1.5px;
+}
+
+/* ORIGINAL INVITATION CARDS */
+
+.invitation-card {
+  margin: 0 auto;
+  width: min(390px, 100%);
+}
+
+.invitation-card img {
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+  background: #fff8ec;
+  border: 8px solid #fff8ec;
+  box-shadow: 0 14px 38px #16090045;
+}
+
+.invitation-card figcaption {
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 2px;
+  margin-top: 12px;
+  color: #fff0d5;
+}
+
+/* AWAITING EYES */
+
+.awaiting {
+  padding: 90px 20px;
+}
+
+.awaiting h2,
+.closing h2 {
+  color: var(--gold-pale);
+}
+
+.awaiting-names {
+  font: 500 17px 'Bodoni Moda', serif;
+  color: var(--cream-light);
+}
+
+.awaiting-copy,
+.closing-copy {
+  font: 400 16px/1.9 'Bodoni Moda', serif;
+  color: var(--cream-light);
+}
+
+/* RSVP */
+
+.rsvp {
+  padding: 85px 22px;
+  text-align: center;
+
+  background-color: var(--burgundy);
+}
+
+.rsvp p:not(.eyebrow) {
+  font: italic 16px 'Bodoni Moda', serif;
+  color: #604a31;
+  margin: 0 auto 28px;
+}
+
+.rsvp h2 {
+  margin: 5px 0 14px;
+}
+
+/* FINAL PAGE */
+
+.closing {
+  padding: 90px 20px;
+}
+
+.closing-script {
+  font: 400 32px 'Great Vibes', cursive;
+  color: var(--gold-pale);
+  margin: 28px 0 15px;
+}
+
+.closing-names {
+  font: 500 13px 'Bodoni Moda', serif;
+  letter-spacing: 1px;
+  color: var(--cream-light);
+}
+
+.footer-note {
+  font: 9px 'Cinzel', serif;
+  letter-spacing: 2.5px;
+  color: var(--gold-pale);
+  margin-top: 25px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+  .opening-card {
+    min-height: 610px;
+    padding: 65px 18px;
+  }
+
+.hero {
+    min-height: 590px;
+  }
+
+  .hero-names {
+    font-size: clamp(54px, 13vw, 78px);
+  }
+
+  .events-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .event {
+    padding: 68px 17px 48px;
+  }
+
+.countdown {
+    gap: 0;
+  }
+
+  .countdown span {
+    font-size: 8px;
+  }
+
+  .music-button {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .website {
+    animation: none;
+  }
+}
+/* CONSISTENT PORTRAIT SLIDE SIZE */
+body {
+  background: #f7efdf;
+  color: #4b3926;
+}
+.opening {
+  background: #f7efdf;
+  padding: 0;
+}
+.opening-card {
+  width: min(100%, 560px);
+  min-height: 100svh;
+  border: 0;
+  outline: 0;
+}
+.website {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 0;
+  background: #f7efdf;
+}
+.website > header,
+.website > section,
+.website > footer {
+  width: 100%;
+  min-height: 100svh;
+  margin: 0 auto;
+}
+.hero {
+  min-height: 100svh;
+  border: 0;
+}
+.countdown-section,
+.awaiting,
+.rsvp,
+.closing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.event {
+  min-height: 100svh;
+}
+.invitation-card img {
+  max-height: none;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 0;
+  background: transparent;
+  box-shadow: 0 10px 30px #16090025;
+}
+@media (max-width: 650px) {
+  .opening-card,
+  .hero,
+  .website > header,
+  .website > section,
+  .website > footer {
+    min-height: 100svh;
+  }
+  .event {
+    padding: 48px 14px 36px;
+  }
+}
+
+/* UPDATED BURGUNDY FLORAL BACKGROUND + VISIBLE FIREWORKS */
+#fireworks {
+  mix-blend-mode: screen;
+  opacity: 1;
+}
+
+
+/* FULL-SCREEN ROYAL INVITATION LAYOUT */
+:root {
+  --gold: #c6a15e;
+  --gold-pale: #e8d5a8;
+  --cream: #f5ecd9;
+  --cream-light: #f8f0df;
+  --ink: #4b3926;
+}
+html, body { width: 100%; min-height: 100%; }
+body { background: #f4ead6; color: var(--ink); }
+.opening { width: 100%; min-height: 100svh; padding: 0; }
+.opening-card { width: 100%; max-width: none; min-height: 100svh; height: 100svh; padding: clamp(34px, 7vh, 76px) 22px 78px; border: 0; outline: 0; }
+.website { width: 100%; max-width: none; margin: 0; }
+.website > header, .website > section, .website > footer { width: 100%; min-height: 100svh; height: auto; position: relative; padding-left: clamp(20px, 5vw, 72px); padding-right: clamp(20px, 5vw, 72px); }
+.website > header, .website > section:not(.event), .website > footer { padding-bottom: 78px; }
+.hero { min-height: 100svh; }
+.event { min-height: 100svh; padding-top: clamp(36px, 6vh, 70px); padding-bottom: 86px; }
+.event-content { max-width: 760px; }
+/* Royal typography: restrained names, elegant serif headings, readable body text. */
+body, p, .awaiting-copy, .closing-copy { font-family: 'Cormorant Garamond', serif; }
+.eyebrow, .day, .date, .footer-note, .location-link, .gold-button, .open-button { font-family: 'Marcellus', serif; }
+.script-names, .hero-names { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: clamp(38px, 5vw, 62px); line-height: 1.16; font-weight: 500; color: #e9d7ae; text-shadow: 0 1px 8px #2a0710aa; margin: 12px 0 20px; }
+.hero-names { font-size: clamp(38px, 5vw, 60px); }
+.script-names span, .hero-names em { font-family: 'Bodoni Moda', serif; font-size: .7em; color: #d9bd82; }
+.eyebrow { font-size: 10px; letter-spacing: 2.2px; color: #d9bd82; }
+.invitation-line { font-family: 'Marcellus', serif; font-size: clamp(10px, 1.15vw, 13px); color: #f1e4c8; letter-spacing: 1.5px; }
+.opening-date, .hero-date { font-family: 'Marcellus', serif; color: #ead9b4; font-size: 12px; letter-spacing: 2px; }
+.small-note, .event-script, .closing-script { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+.event h2, .awaiting h2, .rsvp h2, .closing h2 { font-family: 'Bodoni Moda', serif; font-style: italic; font-size: clamp(34px, 4.5vw, 52px); font-weight: 500; }
+.event h3 { font-family: 'Bodoni Moda', serif; font-size: 22px; }
+.time { font-family: 'Bodoni Moda', serif; }
+.awaiting-copy, .closing-copy, .rsvp p:not(.eyebrow) { font-size: clamp(17px, 2vw, 21px); }
+.countdown { background: rgba(255, 250, 239, .74); }
+.countdown strong { color: #9b783d; }
+.countdown span { color: #80602b; }
+/* Moving gold text ribbons, visible at the foot of each invitation slide. */
+.moving-text { position: absolute; left: 0; right: 0; bottom: 20px; width: 100%; overflow: hidden; border-top: 1px solid #c6a15e88; border-bottom: 1px solid #c6a15e88; padding: 9px 0; color: #d8bd84; background: rgba(42, 7, 15, .18); }
+.moving-track { display: flex; width: max-content; animation: wedding-marquee 24s linear infinite; }
+.moving-track span { flex: 0 0 auto; padding-right: 48px; font: 10px 'Marcellus', serif; letter-spacing: 2px; white-space: nowrap; }
+@keyframes wedding-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.mehndi .moving-text, .nikkah .moving-text { color: #f1dfb8; border-color: #e6d09e88; background: rgba(20, 12, 5, .18); }
+@media (max-width: 650px) {
+  .opening-card { min-height: 100svh; height: 100svh; padding: 34px 18px 78px; }
+  .hero-names, .script-names { font-size: clamp(36px, 10vw, 48px); }
+  .website > header, .website > section, .website > footer { min-height: 100svh; }
+  .event { padding: 38px 16px 82px; }
+  .invitation-card { width: min(340px, 88vw); }
+}
+@media (prefers-reduced-motion: reduce) { .moving-track { animation: none; } }
+
+/* User's chosen burgundy brushstroke floral background on every non-event slide */
+.burgundy-floral, .cream-floral, .hero, .countdown-section, .awaiting, .rsvp, .closing {
+  background-color: #2b0710;
+  background-image: url("images/burgundy-brushstroke.jpeg");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: center;
+  color: #f1e2c2;
+}
+.countdown-section, .awaiting, .closing { color: #f1e2c2; }
+.dark-eyebrow, .awaiting h2, .closing h2, .awaiting-names,
+.awaiting-copy, .closing-copy, .closing-script, .footer-note,
+.countdown strong, .countdown span { color: #ead7ad; }
+.countdown { background: rgba(48, 8, 18, .58); border-color: #d0ad70; }
+.countdown div { border-color: #c9a66b; }
+
+
+/* RESTORED RSVP FAMILY NAMES — leave room for phone numbers */
+.rsvp-list {
+  width: min(620px, 92vw);
+  margin: 18px auto 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  text-align: left;
+}
+.rsvp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(105px, 34%);
+  align-items: center;
+  gap: 18px;
+  padding: 8px 0 8px 5%;
+  border-bottom: 1px solid rgba(226, 198, 145, .42);
+  color: #f0dfbd;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(16px, 2.1vw, 20px);
+  letter-spacing: .2px;
+}
+.rsvp-phone-space {
+  display: block;
+  min-height: 1.35em;
+  border-bottom: 1px dotted rgba(232, 213, 168, .65);
+}
+.rsvp-intro {
+  color: #f0dfbd !important;
+  margin-bottom: 12px !important;
+}
+@media (max-width: 650px) {
+  .rsvp-list { width: min(540px, 94vw); gap: 7px; }
+  .rsvp-row { grid-template-columns: minmax(0, 1fr) minmax(82px, 30%); gap: 10px; padding-left: 3%; font-size: 16px; }
+}
+
+
+/* RSVP names without empty phone-number columns */
+.rsvp-list { width: min(620px, 92vw); }
+.rsvp-row { display:block; padding:8px 3%; border-bottom:1px solid rgba(226,198,145,.42); text-align:center; }
+.rsvp-phone-space { display:none !important; }
+/* Dedicated presence reply slide */
+.presence-reply { display:flex; min-height:100svh; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; padding:40px 22px 88px; color:#f1e2c2; }
+.presence-reply h2 { margin:12px 0 18px; color:#ead7ad; font:italic 500 clamp(34px,4.5vw,52px)/1.15 'Bodoni Moda',serif; }
+.presence-copy { color:#f0dfbd; font:400 clamp(18px,2vw,22px)/1.5 'Cormorant Garamond',serif; }
+.presence-number { display:inline-block; margin-top:18px; text-decoration:none; letter-spacing:1px; }
